@@ -1,0 +1,13 @@
+{
+  "name": "fundix-tests",
+  "version": "1.0.0",
+  "description": "Automated tests for Fundix.pro",
+  "main": "index.js",
+  "scripts": {
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "^13.6.0"
+  }
+}
