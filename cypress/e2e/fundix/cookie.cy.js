@@ -3,7 +3,7 @@ describe('Fundix.pro Cookie Tests', () => {
     cy.visit('https://www.fundix.pro/');
   });
 
-  // Вспомогательная функция — получает куки-баннер и сохраняет в алиас
+  // Helper function — gets the cookie banner and saves it as an alias
   const getCookieBanner = () => {
     return cy
       .get('#__next .bwPEqT', { timeout: 15000 })
@@ -14,19 +14,19 @@ describe('Fundix.pro Cookie Tests', () => {
     getCookieBanner().should('be.visible');
 
     cy.get('@cookieBanner').within(() => {
-      // Проверяем заголовок
+      // Check the header
       cy.contains('h5', 'Cookies acceptance').should('be.visible');
 
-      // Проверяем начало описания (не всю строку!)
+      // Check the beginning of the description (not the whole line!)
       cy.contains('p', 'We use cookies to make your experience')
         .should('be.visible');
 
-      // Проверяем ссылку на политику
+      // Check the policy link
       cy.contains('a', 'cookie policy')
         .should('have.attr', 'href', '/uploads/Cookies-Policy.pdf')
         .should('have.attr', 'target', '_blank')
 
-      // Проверяем кнопки — уточнены селекторы
+      // Check buttons — specified selectors
       cy.contains('a', 'Allow cookies').should('be.visible');
       cy.contains('a', 'Deny all').should('be.visible');
     });
@@ -36,10 +36,10 @@ describe('Fundix.pro Cookie Tests', () => {
     getCookieBanner();
     cy.get('@cookieBanner').contains('a', 'Deny all').click();
 
-    // Проверяем, что кука НЕ установлена
+    // Check that cookie is NOT set
     cy.getCookie('cookieInfo___UUID_SHORT__').should('not.exist');
 
-    // Проверяем, что баннер исчез
+    // Check that banner disappeared
     cy.get('@cookieBanner').should('not.exist');
   });
 
@@ -47,16 +47,16 @@ describe('Fundix.pro Cookie Tests', () => {
     getCookieBanner();
     cy.get('@cookieBanner').contains('a', 'Allow cookies').click();
 
-    // Проверяем, что кука установлена со значением 'true'
+    // Check that cookie is set with value 'true'
     cy.getCookie('cookieInfo___UUID_SHORT__')
       .should('exist')
       .and('have.property', 'value', 'true');
 
-    // Проверяем, что баннер исчез
+    // Check that banner disappeared
     cy.get('@cookieBanner').should('not.exist');
   });
 
-  it('COOKIE-04: Ссылка на политику cookies корректна', () => {
+  it('COOKIE-04: Cookie policy link is correct', () => {
     getCookieBanner();
     cy.get('@cookieBanner').contains('a', 'cookie policy')
       .should('have.attr', 'href', '/uploads/Cookies-Policy.pdf')
